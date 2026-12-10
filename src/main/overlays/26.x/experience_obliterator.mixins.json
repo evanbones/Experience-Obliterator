@@ -7,6 +7,7 @@
   "mixins": [
     "AnvilMenuMixin",
     "ExperienceOrbMixin",
+    "LivingEntityMixin",
     "PlayerMixin",
     "ServerLevelMixin",
     "echochest.EchoChestMenuMixin"

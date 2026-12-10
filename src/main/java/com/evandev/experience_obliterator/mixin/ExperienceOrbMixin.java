@@ -1,5 +1,6 @@
 package com.evandev.experience_obliterator.mixin;
 
+import com.evandev.experience_obliterator.ExperienceDropContext;
 import com.evandev.experience_obliterator.config.ModConfig;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -61,6 +62,13 @@ public abstract class ExperienceOrbMixin extends Entity {
         *///?} else {
         this.scanForEntities();
         //?}
+
+        if (this.followingPlayer == null) {
+            Player killer = ExperienceDropContext.getCurrentKiller();
+            if (killer != null && killer.level() == this.level() && killer.isAlive() && !killer.isSpectator()) {
+                this.followingPlayer = killer;
+            }
+        }
 
         if (this.followingPlayer != null && !(this.followingPlayer.isSpectator() || this.followingPlayer.isDeadOrDying())) {
             this.playerTouch(this.followingPlayer);
